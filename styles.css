@@ -1,0 +1,330 @@
+*{
+    padding: 0%;
+    margin: 0%;
+}
+.barra-lateral{
+    position: fixed;
+    padding: 10% 0%;
+    width: 30%;
+    height: 100%;
+    background-color: #fa2d1a;
+    clip-path: polygon(0 0, 70% 0, 80% 100%, 0% 100%);
+}
+
+.content{
+    width: 65%;
+    text-align:center;
+    margin: 0%;
+}
+
+.content img{
+    width: 12%;
+    display: block;
+    margin: 0 auto; /* esta linea y la anterior alinearon la imagen en el div*/
+}
+
+.name{
+    color:white;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 150%;
+    text-align: center;
+    font-weight: bold;   
+
+}
+
+
+
+.barra-lateral ul{
+    list-style-type: none;
+    
+}
+
+.barra-lateral li{
+    margin-block: 5%;
+}
+
+.barra-lateral a{
+    font-family: 'Courier New', Courier, monospace;
+}
+
+/* Botones de la barra lateral*/
+.button-menu {
+    background-color: #2e4cbc;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+  
+ }
+
+.front{
+    display: block;
+    padding: 12px 42px;
+    border-radius: 12px;
+    font-size:100%;
+    font-family: 'Courier New', Courier, monospace;
+    background: #1c2f74;
+    color: white;
+    transform: translateY(-6px);
+}
+
+.button-menu:active .front{
+    transform: translateY(-2px);
+}
+
+
+/*contenido central*/
+.about-me{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    color: #fa2d1a;
+    padding-top: 10%;
+    position: flex;
+}
+
+.description{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #1c2f74;
+}
+
+.main-content{
+    padding: 5% 25%;
+    background-color: #FFF3E1;
+}
+
+.description-text{
+    padding: 2% 5%;
+}
+
+.skills-container{
+    padding: 2% 0%;
+}
+
+.skill-item{
+    
+    flex: 1 1 100px; /* Crece, se achica y tiene un tamaño base de Xpx */
+    background: white;
+    padding: 15px;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.skills-grid{
+   display: flex;
+    flex-wrap: wrap;
+    background-color: #FFF3E1;
+    gap: 20px; /* Espacio entre tarjetas */
+    padding: 20px;
+    justify-content: center;
+}
+
+.skills-grid div{
+    margin: 10px;
+    padding: 10px;
+    background-color: #1c2f74;
+    color: #FFF3E1;
+}
+/* --- Estilos base del botón (oculto en PC) --- */
+.hamburger {
+    display: none; /* No se ve en computadoras */
+    font-size: 2rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    color: #505050;
+    z-index: 1000; /* Siempre por encima de todo */
+}
+
+@media (max-width:768px){
+    body{
+        flex-direction: column;
+    }
+
+    .content{
+        width: 75%;
+        text-align:center;
+        margin: 0%;
+    }
+
+    .barra-lateral ul{
+        display:block;
+        justify-content: space-around;
+        padding: 0%;
+    }
+    .about-grid {
+        display: flex;
+        flex-wrap: wrap; /* Si no cabe, el siguiente elemento baja */
+        gap: 14px;
+    }
+    
+    .hamburger {
+        display: block; /* Aparece el botón */
+    }
+
+    .barra-lateral {
+        position: fixed;
+        left: -100%; /* La escondemos fuera de la pantalla (a la izquierda) */
+        top: 0;
+        width: 100%;
+        height: 100vh;
+        transition: 0.3s; /* Animación suave al salir */
+        z-index: 999;
+    }
+
+    /* Clase que añadiremos con JS para mostrar el menú */
+    .barra-lateral.active {
+        left: 0; /* Regresa a su posición visible */
+    }
+}
+
+.about-text {
+    flex: 1 1 300px; /* Crece, se encoge, pero intenta medir al menos 300px */
+}
+
+.about-stats {
+    flex: 1 1 200px;
+}
+
+.about-actions{
+    padding: 10%;
+    display: flex;
+    flex-wrap: wrap;
+    background-color: #FFF3E1;
+    gap: 20px; /* Espacio entre tarjetas */
+    padding: 20px;
+    justify-content: center;
+}
+
+.btn-secondary{
+    background-color: #1c2f74;
+    color: beige;
+    text-decoration: none;
+    padding: 10px 10px;
+    flex: 1 1 100px; /* Crece, se achica y tiene un tamaño base de Xpx */
+    text-align: center;
+    border-radius: 8px;
+}
+
+.btn-secondary:hover{
+    background-color: rgb(8, 8, 30);
+}
+
+.btn-small{
+    display: block;
+    padding: 10px;
+    background-color: #fa2d1a;
+    color: beige;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.btn-small{
+    margin-top: 15px;
+}
+
+
+/*Contenido de */
+
+.projects-container {
+    padding: 20px;
+    /*animation: fadeIn 0.5s ease-in-out;*/
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.project-card {
+    background: #1c2f74;
+    border-radius: 10px;
+    border: 1px solid #1c2f74;
+    display: flex;
+    flex-direction: column;
+    /*transition: transform 0.3s, box-shadow 0.3s;*/
+    overflow: hidden;
+}
+
+
+
+.project-header {
+    padding: 15px;
+    background: #1c2f74;
+    border-bottom: 1px solid #eee;
+}
+
+.category-tag {
+    font-size: 12px;
+    color: #007bff;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.project-body {
+    padding: 20px;
+    flex-grow: 1;
+}
+
+.project-body h3 {
+    margin: 0 0 10px 0;
+    color: #eeeded;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.project-body p {
+    font-size: 14px;
+    color: #e1e1e1;
+    line-height: 1.5;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.tech-tags {
+    margin-top: 15px;
+}
+
+.tech-tags span {
+    background: #fa2d1a;
+    color: #f5eded;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    margin-right: 5px;
+    display: inline-block;
+    padding: 5px;
+}
+
+.project-footer {
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    background: #1c2f74;
+}
+
+.btn-demo, .btn-github {
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: bold;
+    border: none;
+}
+
+.btn-demo { background: #007bff; color: white; }
+.btn-github { background: #24292e; color: white; }
+
+.empty-card {
+    border: 2px dashed #ccc;
+    background: #fafafa;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #999;
+}
+
+
